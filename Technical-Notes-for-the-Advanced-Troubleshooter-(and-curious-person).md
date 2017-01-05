@@ -1,0 +1,5 @@
+**Minecraft Forge does not have an event hook for when a player sends a chat message,** so I needed to make an ASM transformer to add one. The problem with ASM transformers is, once the transformer is run, Minecraft Forge won't return to that file to scan for mods so I would have had to make ChatEncryption two separate downloads.
+
+This, of course, is totally acceptable in large feature packed mods, but a simple chat encrypter? No. I poked around for a long time, but I couldn't find a way to make Minecraft Forge notice my mod despite it containing an ASM transformer. Eventually, I split the mod into two mods, but then put one inside the other. It gets extracted and loaded to the classpath before the transformer runs, allowing me to only distribute one file. That's why after the first time you run Minecraft with this mod it puts a second mod in your mods folder named 'ChatEncryption-x.x-DATA.jar'.
+
+Tell me if there is an easier solution.
